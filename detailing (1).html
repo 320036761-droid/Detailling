@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APEX Detailing — Perfectie in Elke Laag</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --charcoal: #141414;
+    --gunmetal: #1e1e1e;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --white: #f5f3ef;
+    --grey: #888;
+    --border: rgba(201,168,76,0.2);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: normal;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+    opacity: 0.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 60px;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.95) 0%, transparent 100%);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 4px;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 48px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--grey);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 10px 28px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .nav-cta:hover {
+    background: var(--gold);
+    color: var(--black);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 60px 100px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(201,168,76,0.05) 0%, transparent 50%),
+      linear-gradient(135deg, #0a0a0a 0%, #141414 50%, #0a0a0a 100%);
+  }
+
+  /* animated lines */
+  .hero-lines {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .hero-lines::before, .hero-lines::after {
+    content: '';
+    position: absolute;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.4), transparent);
+    animation: lineFall 6s ease-in-out infinite;
+  }
+  .hero-lines::before { height: 300px; left: 65%; animation-delay: 0s; top: -300px; }
+  .hero-lines::after  { height: 200px; left: 30%; animation-delay: 3s; top: -200px; }
+  @keyframes lineFall {
+    0%   { transform: translateY(0); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateY(120vh); opacity: 0; }
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .hero-eyebrow span {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .hero-eyebrow-line {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 900px; }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 10vw, 140px);
+    line-height: 0.92;
+    letter-spacing: 2px;
+    margin-bottom: 32px;
+  }
+  h1 em {
+    font-style: normal;
+    color: var(--gold);
+    -webkit-text-stroke: 0px;
+  }
+  h1 .outline {
+    -webkit-text-stroke: 1px rgba(245,243,239,0.3);
+    color: transparent;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--grey);
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 52px;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    padding: 16px 44px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-ghost {
+    color: var(--white);
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: color 0.3s;
+  }
+  .btn-ghost::after {
+    content: '→';
+    font-size: 18px;
+    transition: transform 0.3s;
+  }
+  .btn-ghost:hover { color: var(--gold); }
+  .btn-ghost:hover::after { transform: translateX(6px); }
+
+  .hero-badge {
+    position: absolute;
+    right: 60px;
+    bottom: 100px;
+    width: 120px;
+    height: 120px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    animation: spin 20s linear infinite;
+  }
+  .hero-badge-inner {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .hero-badge-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--grey);
+    text-transform: uppercase;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* STATS */
+  .stats {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .stat {
+    padding: 52px 60px;
+    border-right: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .stat:last-child { border-right: none; }
+  .stat::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .stat:hover::before { opacity: 0.04; }
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--grey);
+    text-transform: uppercase;
+  }
+
+  /* SECTION SHARED */
+  section { padding: 120px 60px; }
+
+  .section-tag {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .section-tag span {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .section-tag-line {
+    width: 40px; height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 6vw, 88px);
+    letter-spacing: 1px;
+    line-height: 0.95;
+    margin-bottom: 24px;
+  }
+
+  /* SERVICES */
+  .services-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: end;
+    margin-bottom: 80px;
+  }
+  .services-desc {
+    font-size: 16px;
+    color: var(--grey);
+    line-height: 1.7;
+    align-self: end;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .service-card {
+    background: var(--charcoal);
+    padding: 52px 44px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--gold);
+    transition: width 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .service-card:hover { background: var(--gunmetal); }
+  .service-card:hover::after { width: 100%; }
+
+  .service-icon {
+    width: 52px; height: 52px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 32px;
+    font-size: 22px;
+  }
+  .service-number {
+    position: absolute;
+    top: 44px; right: 44px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: rgba(255,255,255,0.03);
+    line-height: 1;
+  }
+  .service-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    color: var(--white);
+  }
+  .service-desc {
+    font-size: 14px;
+    color: var(--grey);
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+  .service-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+  .service-price span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--grey);
+    vertical-align: middle;
+    margin-left: 6px;
+  }
+
+  /* PROCESS */
+  .process { background: var(--charcoal); }
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 60px;
+    margin-top: 80px;
+  }
+  .process-step { position: relative; }
+  .process-step::before {
+    content: '';
+    position: absolute;
+    top: 28px; left: calc(100% + 0px);
+    width: 60px; height: 1px;
+    background: var(--border);
+  }
+  .process-step:last-child::before { display: none; }
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .step-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+  .step-desc {
+    font-size: 14px;
+    color: var(--grey);
+    line-height: 1.7;
+  }
+
+  /* SHOWCASE */
+  .showcase-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 60px;
+  }
+  .showcase-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 320px 240px;
+    gap: 4px;
+  }
+  .showcase-item {
+    position: relative;
+    overflow: hidden;
+  }
+  .showcase-item:first-child { grid-row: 1 / 3; }
+
+  .showcase-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: grayscale(20%);
+    transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1), filter 0.5s;
+    display: block;
+  }
+  .showcase-item:hover .showcase-img {
+    transform: scale(1.06);
+    filter: grayscale(0%);
+  }
+
+  .showcase-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10,10,10,0.7) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    display: flex;
+    align-items: flex-end;
+    padding: 28px;
+  }
+  .showcase-item:hover .showcase-overlay { opacity: 1; }
+  .showcase-overlay-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: var(--gold);
+  }
+
+  /* gradient placeholder for images */
+  .showcase-img-placeholder {
+    width: 100%; height: 100%;
+    display: block;
+    transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1), filter 0.5s;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--charcoal); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 72px;
+    background: var(--border);
+  }
+  .testimonial {
+    background: var(--charcoal);
+    padding: 52px 44px;
+  }
+  .testimonial-quote {
+    font-size: 36px;
+    color: var(--gold);
+    opacity: 0.4;
+    font-family: Georgia, serif;
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+  .testimonial-text {
+    font-size: 15px;
+    color: var(--white);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    font-style: italic;
+    opacity: 0.85;
+  }
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .testimonial-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--gold);
+    background: var(--gunmetal);
+    flex-shrink: 0;
+  }
+  .testimonial-name {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .testimonial-car {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .testimonial-stars {
+    margin-bottom: 28px;
+    font-size: 14px;
+    color: var(--gold);
+    letter-spacing: 3px;
+  }
+
+  /* CTA */
+  .cta-section {
+    position: relative;
+    text-align: center;
+    padding: 160px 60px;
+    overflow: hidden;
+  }
+  .cta-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(201,168,76,0.12) 0%, transparent 65%),
+      var(--black);
+  }
+  .cta-content { position: relative; z-index: 1; }
+  .cta-section h2 { margin-bottom: 24px; }
+  .cta-sub {
+    font-size: 16px;
+    color: var(--grey);
+    max-width: 500px;
+    margin: 0 auto 52px;
+    line-height: 1.7;
+  }
+  .cta-btns {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 60px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    background: var(--charcoal);
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 4px;
+    margin-bottom: 16px;
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-tagline {
+    font-size: 13px;
+    color: var(--grey);
+    line-height: 1.7;
+    max-width: 240px;
+    margin-bottom: 28px;
+  }
+  .footer-social {
+    display: flex;
+    gap: 12px;
+  }
+  .footer-social a {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--grey);
+    text-decoration: none;
+    font-size: 13px;
+    transition: all 0.3s;
+  }
+  .footer-social a:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-col h4 {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 12px; }
+  .footer-col a {
+    font-size: 14px;
+    color: var(--grey);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-col a:hover { color: var(--white); }
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding: 24px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--charcoal);
+  }
+  .footer-bottom p {
+    font-size: 12px;
+    color: var(--grey);
+    letter-spacing: 1px;
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1),
+                transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 0 24px 80px; }
+    section { padding: 80px 24px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat { padding: 40px 24px; border-right: none; border-bottom: 1px solid var(--border); }
+    .services-header { grid-template-columns: 1fr; gap: 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .process-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .process-step::before { display: none; }
+    .showcase-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .showcase-item:first-child { grid-row: auto; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr 1fr; padding: 40px 24px; }
+    .footer-bottom { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
+    .hero-badge { display: none; }
+    .cta-btns { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">APEX<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#diensten">Diensten</a></li>
+    <li><a href="#werkwijze">Werkwijze</a></li>
+    <li><a href="#werk">Ons Werk</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Afspraak Maken</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+
+  <div class="hero-content reveal">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span>Premium Auto Detailing · Rotterdam</span>
+    </div>
+    <h1>
+      Jouw Auto.<br>
+      <em>Onze</em><br>
+      <span class="outline">Obsessie.</span>
+    </h1>
+    <p class="hero-sub">
+      Wij behandelen elke auto als een meesterwerk. Van paint correction tot keramische coating — perfectie is onze standaard, niet onze uitzondering.
+    </p>
+    <div class="hero-btns">
+      <a href="#diensten" class="btn-primary">Bekijk Diensten</a>
+      <a href="#werk" class="btn-ghost">Ons Werk</a>
+    </div>
+  </div>
+
+  <div class="hero-badge">
+    <div class="hero-badge-inner">10+</div>
+    <div class="hero-badge-label">Jaar Ervaring</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat reveal">
+    <div class="stat-number">500+</div>
+    <div class="stat-label">Tevreden Klanten</div>
+  </div>
+  <div class="stat reveal reveal-delay-1">
+    <div class="stat-number">98%</div>
+    <div class="stat-label">5-Ster Reviews</div>
+  </div>
+  <div class="stat reveal reveal-delay-2">
+    <div class="stat-number">10+</div>
+    <div class="stat-label">Jaar Expertise</div>
+  </div>
+  <div class="stat reveal reveal-delay-3">
+    <div class="stat-number">24u</div>
+    <div class="stat-label">Garantie Service</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="diensten">
+  <div class="services-header">
+    <div>
+      <div class="section-tag">
+        <div class="section-tag-line"></div>
+        <span>Diensten</span>
+      </div>
+      <h2>ELKE AUTO<br>VERDIENT HET BESTE</h2>
+    </div>
+    <p class="services-desc">
+      Van een grondige interieur reiniging tot een volledige paint correction en keramische coating. Wij bieden maatwerk oplossingen voor elk voertuig en elk budget.
+    </p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">✦</div>
+      <div class="service-number">01</div>
+      <div class="service-name">Exterieur Detailing</div>
+      <p class="service-desc">Handwas, kleibehandeling, polish en wax. Jouw lak straalt als nieuw na onze uitgebreide exterieur behandeling.</p>
+      <div class="service-price">€149 <span>vanaf</span></div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon">◈</div>
+      <div class="service-number">02</div>
+      <div class="service-name">Interieur Detailing</div>
+      <p class="service-desc">Dieptereiniging van stoelen, tapijt, dashboard en ramen. Leer conditioning en geurverwijdering inbegrepen.</p>
+      <div class="service-price">€129 <span>vanaf</span></div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon">◉</div>
+      <div class="service-number">03</div>
+      <div class="service-name">Paint Correction</div>
+      <p class="service-desc">Krassen, swirl marks en oxidatie verwijderd. Meerfasige machine polish voor een showroom finish.</p>
+      <div class="service-price">€349 <span>vanaf</span></div>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <div class="service-icon">⬡</div>
+      <div class="service-number">04</div>
+      <div class="service-name">Keramische Coating</div>
+      <p class="service-desc">9H keramische coating voor jarenlange bescherming. Hydrofobe laag, UV-bescherming en glans in één behandeling.</p>
+      <div class="service-price">€599 <span>vanaf</span></div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon">▣</div>
+      <div class="service-number">05</div>
+      <div class="service-name">PPF Folie</div>
+      <p class="service-desc">Paint Protection Film op kwetsbare zones of volledig. Onzichtbare bescherming tegen steenslag en krassen.</p>
+      <div class="service-price">€299 <span>vanaf</span></div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon">✧</div>
+      <div class="service-number">06</div>
+      <div class="service-name">Full Detail Pakket</div>
+      <p class="service-desc">Het complete plaatje: exterieur, interieur, paint correction en coating in één allesomvattende behandeling.</p>
+      <div class="service-price">€999 <span>vanaf</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="werkwijze">
+  <div class="section-tag">
+    <div class="section-tag-line"></div>
+    <span>Werkwijze</span>
+  </div>
+  <h2>HOE WIJ WERKEN</h2>
+
+  <div class="process-grid">
+    <div class="process-step reveal">
+      <div class="step-num">01 —</div>
+      <div class="step-title">Inspectie</div>
+      <p class="step-desc">We beginnen met een grondige inspectie van uw voertuig om de staat van lak en interieur te bepalen en een plan op maat te maken.</p>
+    </div>
+    <div class="process-step reveal reveal-delay-1">
+      <div class="step-num">02 —</div>
+      <div class="step-title">Voorbereiding</div>
+      <p class="step-desc">Het voertuig wordt grondig gewassen, kleibehandeld en voorbereid zodat we met een schone basis kunnen werken.</p>
+    </div>
+    <div class="process-step reveal reveal-delay-2">
+      <div class="step-num">03 —</div>
+      <div class="step-title">Behandeling</div>
+      <p class="step-desc">We voeren de gekozen diensten uit met professionele producten en technieken, met oog voor elk detail.</p>
+    </div>
+    <div class="process-step reveal reveal-delay-3">
+      <div class="step-num">04 —</div>
+      <div class="step-title">Kwaliteitscheck</div>
+      <p class="step-desc">Geen auto verlaat onze garage zonder uitgebreide kwaliteitscontrole. U ontvangt uw wagen pas als alles perfect is.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWCASE -->
+<section id="werk">
+  <div class="showcase-header">
+    <div>
+      <div class="section-tag">
+        <div class="section-tag-line"></div>
+        <span>Ons Werk</span>
+      </div>
+      <h2>VOOR & NA</h2>
+    </div>
+    <a href="#contact" class="btn-ghost">Meer bekijken</a>
+  </div>
+
+  <div class="showcase-grid">
+    <div class="showcase-item reveal">
+      <svg class="showcase-img-placeholder" viewBox="0 0 600 560" xmlns="http://www.w3.org/2000/svg" style="height:100%">
+        <defs>
+          <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#1a1a1a"/>
+            <stop offset="50%" style="stop-color:#2a2a2a"/>
+            <stop offset="100%" style="stop-color:#111"/>
+          </linearGradient>
+          <linearGradient id="shine1" x1="0%" y1="30%" x2="100%" y2="70%">
+            <stop offset="0%" style="stop-color:rgba(201,168,76,0.15)"/>
+            <stop offset="50%" style="stop-color:rgba(201,168,76,0.4)"/>
+            <stop offset="100%" style="stop-color:rgba(201,168,76,0.05)"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="560" fill="url(#g1)"/>
+        <!-- Car silhouette -->
+        <ellipse cx="300" cy="420" rx="220" ry="18" fill="rgba(0,0,0,0.5)"/>
+        <path d="M100 380 Q110 320 180 290 Q230 240 300 230 Q370 240 420 290 Q490 320 500 380 L500 410 Q500 420 490 420 L110 420 Q100 420 100 410 Z" fill="#222"/>
+        <path d="M180 290 Q220 220 300 210 Q380 220 420 290 Z" fill="#1a1a1a"/>
+        <path d="M195 285 Q240 228 300 218 Q360 228 405 285 Z" fill="url(#shine1)" opacity="0.8"/>
+        <!-- Wheels -->
+        <circle cx="190" cy="415" r="38" fill="#111"/>
+        <circle cx="190" cy="415" r="28" fill="#1c1c1c"/>
+        <circle cx="190" cy="415" r="12" fill="#c9a84c" opacity="0.6"/>
+        <circle cx="410" cy="415" r="38" fill="#111"/>
+        <circle cx="410" cy="415" r="28" fill="#1c1c1c"/>
+        <circle cx="410" cy="415" r="12" fill="#c9a84c" opacity="0.6"/>
+        <!-- shine -->
+        <path d="M220 270 Q260 250 300 248 Q340 250 360 265" stroke="rgba(201,168,76,0.5)" stroke-width="2" fill="none"/>
+        <!-- Label -->
+        <text x="300" y="170" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="28" fill="rgba(201,168,76,0.7)" letter-spacing="6">PAINT CORRECTION</text>
+        <text x="300" y="200" text-anchor="middle" font-family="sans-serif" font-size="13" fill="rgba(255,255,255,0.3)" letter-spacing="2">VOOR &amp; NA</text>
+        <!-- reflection line -->
+        <line x1="80" y1="330" x2="520" y2="330" stroke="rgba(201,168,76,0.1)" stroke-width="1"/>
+      </svg>
+      <div class="showcase-overlay"><div class="showcase-overlay-text">BMW M4 · Paint Correction</div></div>
+    </div>
+
+    <div class="showcase-item reveal reveal-delay-1">
+      <svg class="showcase-img-placeholder" viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" style="height:100%">
+        <defs>
+          <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#0f1a0f"/>
+            <stop offset="100%" style="stop-color:#1a2a1a"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="320" fill="url(#g2)"/>
+        <text x="200" y="140" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="22" fill="rgba(201,168,76,0.7)" letter-spacing="4">KERAMISCHE</text>
+        <text x="200" y="168" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="22" fill="rgba(201,168,76,0.7)" letter-spacing="4">COATING</text>
+        <circle cx="200" cy="200" r="50" fill="none" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+        <circle cx="200" cy="200" r="35" fill="none" stroke="rgba(201,168,76,0.15)" stroke-width="1"/>
+        <text x="200" y="205" text-anchor="middle" font-family="sans-serif" font-size="12" fill="rgba(201,168,76,0.5)" letter-spacing="1">9H</text>
+      </svg>
+      <div class="showcase-overlay"><div class="showcase-overlay-text">Audi RS6 · Coating</div></div>
+    </div>
+
+    <div class="showcase-item reveal reveal-delay-2">
+      <svg class="showcase-img-placeholder" viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" style="height:100%">
+        <defs>
+          <linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#1a0f0f"/>
+            <stop offset="100%" style="stop-color:#2a1a1a"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="320" fill="url(#g3)"/>
+        <text x="200" y="140" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="22" fill="rgba(201,168,76,0.7)" letter-spacing="4">INTERIEUR</text>
+        <text x="200" y="168" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="22" fill="rgba(201,168,76,0.7)" letter-spacing="4">DETAILING</text>
+        <rect x="160" y="200" width="80" height="50" rx="4" fill="none" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+        <line x1="160" y1="215" x2="240" y2="215" stroke="rgba(201,168,76,0.1)" stroke-width="1"/>
+        <line x1="160" y1="230" x2="240" y2="230" stroke="rgba(201,168,76,0.1)" stroke-width="1"/>
+      </svg>
+      <div class="showcase-overlay"><div class="showcase-overlay-text">Porsche 911 · Interieur</div></div>
+    </div>
+
+    <div class="showcase-item reveal reveal-delay-3">
+      <svg class="showcase-img-placeholder" viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" style="height:100%">
+        <defs>
+          <linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#0f0f1a"/>
+            <stop offset="100%" style="stop-color:#1a1a2a"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="240" fill="url(#g4)"/>
+        <text x="200" y="110" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="22" fill="rgba(201,168,76,0.7)" letter-spacing="4">PPF FOLIE</text>
+        <text x="200" y="138" text-anchor="middle" font-family="sans-serif" font-size="12" fill="rgba(255,255,255,0.3)" letter-spacing="2">FULL WRAP</text>
+        <rect x="140" y="155" width="120" height="40" rx="2" fill="none" stroke="rgba(201,168,76,0.15)" stroke-width="1"/>
+        <text x="200" y="179" text-anchor="middle" font-family="sans-serif" font-size="11" fill="rgba(201,168,76,0.4)" letter-spacing="1">Mercedes AMG</text>
+      </svg>
+      <div class="showcase-overlay"><div class="showcase-overlay-text">Mercedes AMG · PPF Full</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-tag">
+    <div class="section-tag-line"></div>
+    <span>Reviews</span>
+  </div>
+  <h2>WAT KLANTEN ZEGGEN</h2>
+
+  <div class="testimonials-grid">
+    <div class="testimonial reveal">
+      <div class="testimonial-stars">★★★★★</div>
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">Mijn BMW ziet er beter uit dan toen ik hem kocht. De paint correction resultaten zijn gewoon ongelooflijk. Elke cent waard.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">MV</div>
+        <div>
+          <div class="testimonial-name">Mark van der Berg</div>
+          <div class="testimonial-car">BMW M4 Competition</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial reveal reveal-delay-1">
+      <div class="testimonial-stars">★★★★★</div>
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">Professioneel, punctueel en het resultaat overtrof mijn verwachtingen. De keramische coating is al 2 jaar later nog perfect.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">SR</div>
+        <div>
+          <div class="testimonial-name">Sophie Rijnders</div>
+          <div class="testimonial-car">Porsche Cayenne</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial reveal reveal-delay-2">
+      <div class="testimonial-stars">★★★★★</div>
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">Beste detailer in Rotterdam, geen twijfel mogelijk. Mijn interieur was na 5 jaar kindgebruik een ramp — nu is het perfect.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">TK</div>
+        <div>
+          <div class="testimonial-name">Thomas Kuijpers</div>
+          <div class="testimonial-car">Audi Q7</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-bg"></div>
+  <div class="cta-content reveal">
+    <div class="section-tag" style="justify-content:center">
+      <div class="section-tag-line"></div>
+      <span>Klaar om te beginnen?</span>
+      <div class="section-tag-line"></div>
+    </div>
+    <h2>GEEF JE AUTO DE<br><em>BEHANDELING</em> DIE HET VERDIENT</h2>
+    <p class="cta-sub">Plan een gratis inspectie in en ontvang een persoonlijk advies op maat. Wij staan voor u klaar.</p>
+    <div class="cta-btns">
+      <a href="tel:+31612345678" class="btn-primary">Bel Direct: 06 1234 5678</a>
+      <a href="mailto:info@apexdetailing.nl" class="btn-ghost">Mail Ons</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">APEX<span>.</span></div>
+    <p class="footer-tagline">Premium auto detailing in Rotterdam. Perfectie in elk detail, elke keer weer.</p>
+    <div class="footer-social">
+      <a href="#">ig</a>
+      <a href="#">fb</a>
+      <a href="#">yt</a>
+    </div>
+  </div>
+  <div class="footer-col">
+    <h4>Diensten</h4>
+    <ul>
+      <li><a href="#">Exterieur Detailing</a></li>
+      <li><a href="#">Interieur Detailing</a></li>
+      <li><a href="#">Paint Correction</a></li>
+      <li><a href="#">Keramische Coating</a></li>
+      <li><a href="#">PPF Folie</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Navigatie</h4>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Over Ons</a></li>
+      <li><a href="#">Ons Werk</a></li>
+      <li><a href="#">Prijzen</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Contact</h4>
+    <ul>
+      <li><a href="#">Detailweg 12, Rotterdam</a></li>
+      <li><a href="#">06 1234 5678</a></li>
+      <li><a href="#">info@apexdetailing.nl</a></li>
+      <li><a href="#">Ma–Za: 8:00–18:00</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2026 APEX Detailing — Rotterdam</p>
+  <p>Alle rechten voorbehouden</p>
+</div>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+  });
+
+  function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
